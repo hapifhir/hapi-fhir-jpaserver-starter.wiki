@@ -28,7 +28,7 @@ You will see some messages in the console while it starts. After a few moments, 
 
 Let's add two patients to our server. First, we'll do a **FHIR Update with Client Assigned ID** to create a patient with the ID `Patient/A`. This is a useful feature of FHIR that allows the client to pick the ID assigned to the resource:
 
-* PUT the following contents to the URL: http://localhost:8080/hapi-fhir-jpaserver/fhir/Patient/A
+* **PUT** the following contents to the URL: http://localhost:8080/hapi-fhir-jpaserver/fhir/Patient/A
 
 ```json
 {
@@ -49,7 +49,7 @@ Let's add two patients to our server. First, we'll do a **FHIR Update with Clien
 
 Next, let's create a Patient/B
 
-* PUT the following contents to the URL: http://localhost:8080/hapi-fhir-jpaserver/fhir/Patient/B
+* **PUT** the following contents to the URL: http://localhost:8080/hapi-fhir-jpaserver/fhir/Patient/B
 
 ```json
 {
@@ -65,5 +65,75 @@ Next, let's create a Patient/B
 	},
 	"gender": "female",
 	"birthDate": "1956-10-01"
+}
+```
+
+Now, let's create a few Observations. We'll use a **FHIR Transaction** for this, in order to create several resources at the same time.
+
+* **POST** the following contents to the URL: http://localhost:8080/hapi-fhir-jpaserver/fhir/
+
+```json
+{
+	"resourceType": "Bundle",
+	"type": "transaction",
+	"entry": [
+		{
+			"resource": {
+				"resourceType": "Observation",
+				"status": "final",
+				"code": {
+					"coding": [
+						{
+							"system": "http://loinc.org",
+							"code": "789-8",
+							"display": "Erythrocytes [#/volume] in Blood by Automated count"
+						}
+					]
+				},
+				"subject": {
+					"reference": "Patient/A"
+				},
+				"effectiveDateTime": "2020-06-16T12:00:00-04:00",
+				"valueQuantity": {
+					"value": 4.12,
+					"unit": "10 trillion/L",
+					"system": "http://unitsofmeasure.org",
+					"code": "10*12/L"
+				}
+			},
+			"request": {
+				"method": "POST",
+				"url": "Observation"
+			}
+		},
+		{
+			"resource": {
+				"resourceType": "Observation",
+				"status": "final",
+				"code": {
+					"coding": [
+						{
+							"system": "http://loinc.org",
+							"code": "11557-6",
+							"display": "Carbon dioxide in blood"
+						}
+					]
+				},
+				"subject": {
+					"reference": "Patient/B"
+				},
+				"valueQuantity": {
+					"value": 6.2,
+					"unit": "kPa",
+					"system": "http://unitsofmeasure.org",
+					"code": "kPa"
+				}
+			},
+			"request": {
+				"method": "POST",
+				"url": "Observation"
+			}
+		}
+	]
 }
 ```
