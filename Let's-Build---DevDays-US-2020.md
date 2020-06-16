@@ -137,3 +137,14 @@ Now, let's create a few Observations. We'll use a **FHIR Transaction** for this,
 	]
 }
 ```
+
+You may want to add some more data beyond what we are showing here.
+
+# Try it out
+
+Let's try a few searches for data. A couple of ideas are here, but you should play around and try others:
+
+* http://localhost:8080/hapi-fhir-jpaserver/fhir/Patient?name=Simpson
+* http://localhost:8080/hapi-fhir-jpaserver/fhir/Patient?gender=female
+* http://localhost:8080/hapi-fhir-jpaserver/fhir/Observation?code=http://loinc.org|11557-6
+
