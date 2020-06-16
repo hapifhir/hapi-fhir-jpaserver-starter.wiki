@@ -12,10 +12,16 @@ Finally, you will need **Apache Maven**. You can get Maven here: https://maven.a
 
 Out of the box, HAPI FHIR JPA uses an embedded database called H2. H2 is a nice database for testing things, because it doesn't require you to install anything. We will use it for this session, but if you are building a server that you are going to put real data on you will definitely want to swap this for a production grade database such as Postgresql.
 
+Before doing anything, we'll run the following command to clean out our environment. Be warned that this command wipes all stored data in the server so don't run it again unless you want to start over:
+
+```
+mvn clean
+```
+
 To start the JPA server, issue the following command:
 
 ```
-mvn clean jetty:run
+mvn jetty:run
 ```
 
 You will see some messages in the console while it starts. After a few moments, it should settle down and you'll see a message like this:
@@ -148,7 +154,7 @@ Let's try a few searches for data. A couple of ideas are here, but you should pl
 * http://localhost:8080/hapi-fhir-jpaserver/fhir/Patient?gender=female
 * http://localhost:8080/hapi-fhir-jpaserver/fhir/Observation?code=http://loinc.org|11557-6
 
-# Adding Interceptors
+# Adding A Simple Interceptor
 
 Let's start with an easy interceptor: the Request Validating interceptor. You can see documentation for this interceptor here: https://hapifhir.io/hapi-fhir/docs/interceptors/built_in_server_interceptors.html#validation-request-and-response-validation
 
@@ -158,7 +164,7 @@ Adding this interceptor is easy because the JPA Starter project has a configurat
 validation.requests.enabled=false
 ```
 
-Change the value to true, and restart your server by hitting **Control-C** in the terminal window where you started it and then rerunning `mvn clean jetty:run`.
+Change the value to true, and restart your server by hitting **Control-C** in the terminal window where you started it and then rerunning `mvn jetty:run`.
 
 Your server is now set to validate incoming requests and will reject requests that fail validation. Let's test this out.
 
@@ -177,4 +183,36 @@ Your server is now set to validate incoming requests and will reject requests th
 ```
 
 This request should fail, because we're using an invalid property ("age"). Try correcting this to the more correct "birthDate" element.
+
+# Adding a Security Interceptor
+
+Adding validation is easy. Let's try something harder: an AuthorizationInterceptor. This interceptor lets you declare security rules in your system. You can learn about it here: https://hapifhir.io/hapi-fhir/docs/security/authorization_interceptor.html
+
+To add a security interceptor, open the [JpaRestfulServer.java](https://github.com/hapifhir/hapi-fhir-jpaserver-starter/blob/master/src/main/java/ca/uhn/fhir/jpa/starter/JpaRestfulServer.java) class in your IDE.
+
+In this class you will see a method called `initialize()`. You can add any customization to the HAPI FHIR server that you want to this method.
+
+Add a simple authorization interceptor by adding the following code to the `initialize()` method:
+
+```java
+    AuthorizationInterceptor authInterceptor = new AuthorizationInterceptor(){
+      @Override
+      public List<IAuthRule> buildRuleList(RequestDetails theRequestDetails) {
+        return new RuleBuilder()
+          .allow().read().resourcesOfType("Patient").inCompartment("Patient", new IdType("Patient/A")).andThen()
+          .allow().read().resourcesOfType("Observation").inCompartment("Patient", new IdType("Patient/A")).andThen()
+          .denyAll().andThen()
+          .build();
+      }
+    };
+    registerInterceptor(authInterceptor);
+```
+
+Note what this code is doing: We are creating a simple rule that allows **read-only** access to `Patient/A` and any data in Patient/A's "compartment" (meaning any data that belongs to that patient, such as Observations where that patient is the subject).
+
+Try the following two read operations to see your security interceptor in action:
+
+* http://localhost:8080/hapi-fhir-jpaserver/fhir/Patient/A
+* http://localhost:8080/hapi-fhir-jpaserver/fhir/Patient/B
+
 
