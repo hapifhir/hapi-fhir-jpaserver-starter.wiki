@@ -282,5 +282,34 @@ Now let's seed two patients, each into their own tenant.
 }
 ```
 
+* **PUT** the following payload to http://localhost:8080/hapi-fhir-jpaserver/fhir/TENANT-B/Patient/BB
 
+```json
+{
+	"resourceType": "Patient",
+	"id": "BB",
+	"identifier": [ {
+		"system": "http://springfieldhospital.edu/patient",
+		"value": "4634252"
+	} ],
+	"name": [ {
+		"family": "McClure",
+		"given": [ "Troy" ]
+	} ],
+	"gender": "male",
+	"birthDate": "1956-05-12"
+}
+```
 
+We have now created 2 patients, each in a different tenant.
+
+Now let's search one of the tenants:
+
+http://localhost:8080/hapi-fhir-jpaserver/fhir/TENANT-A/Patient
+
+As you can see, you only see one of the two patients.
+
+# Next Steps
+
+* Try mixing the AuthorizationInterceptor and multitenancy.
+* 
