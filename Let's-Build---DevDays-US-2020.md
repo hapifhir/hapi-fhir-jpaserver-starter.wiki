@@ -38,10 +38,10 @@ Let's add two patients to our server. First, we'll do a **FHIR Update with Clien
 		"system": "http://springfieldhospital.edu/patient",
 		"value": "3894746"
 	} ],
-	"name": {
+	"name": [ {
 		"family": "Simpson",
 		"given": [ "Homer", "J" ]
-	},
+	} ],
 	"gender": "male",
 	"birthDate": "1956-05-12"
 }
@@ -59,10 +59,10 @@ Next, let's create a Patient/B
 		"system": "http://springfieldhospital.edu/patient",
 		"value": "1234567"
 	} ],
-	"name": {
+	"name": [ {
 		"family": "Simpson",
 		"given": [ "Marge" ]
-	},
+	} ],
 	"gender": "female",
 	"birthDate": "1956-10-01"
 }
@@ -147,4 +147,34 @@ Let's try a few searches for data. A couple of ideas are here, but you should pl
 * http://localhost:8080/hapi-fhir-jpaserver/fhir/Patient?name=Simpson
 * http://localhost:8080/hapi-fhir-jpaserver/fhir/Patient?gender=female
 * http://localhost:8080/hapi-fhir-jpaserver/fhir/Observation?code=http://loinc.org|11557-6
+
+# Adding Interceptors
+
+Let's start with an easy interceptor: the Request Validating interceptor. You can see documentation for this interceptor here: https://hapifhir.io/hapi-fhir/docs/interceptors/built_in_server_interceptors.html#validation-request-and-response-validation
+
+Adding this interceptor is easy because the JPA Starter project has a configuration option that handles this. In your IDE, open the file [hapi.properties](https://github.com/hapifhir/hapi-fhir-jpaserver-starter/blob/master/src/main/resources/hapi.properties) and look for the following line:
+
+```properties
+validation.requests.enabled=false
+```
+
+Change the value to true, and restart your server by hitting **Control-C** in the terminal window where you started it and then rerunning `mvn clean jetty:run`.
+
+Your server is now set to validate incoming requests and will reject requests that fail validation. Let's test this out.
+
+* POST the following contents to the URL: http://localhost:8080/hapi-fhir-jpaserver/fhir/Patient
+
+```json
+{
+	"resourceType": "Patient",
+	"name": [ {
+		"family": "van Houten",
+		"given": [ "Milhouse" ]
+	} ],
+	"gender": "male",
+	"age": "12"
+}
+```
+
+This request should fail, because we're using an invalid property ("age"). Try correcting this to the more correct "birthDate" element.
 
