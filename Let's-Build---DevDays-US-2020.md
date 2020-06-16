@@ -215,4 +215,72 @@ Try the following two read operations to see your security interceptor in action
 * http://localhost:8080/hapi-fhir-jpaserver/fhir/Patient/A
 * http://localhost:8080/hapi-fhir-jpaserver/fhir/Patient/B
 
+# Multitenant Server
+
+Now let's try building a multitenant server.
+
+First, shut down your server (**control-C**) and open [JpaRestfulServer.java](https://github.com/hapifhir/hapi-fhir-jpaserver-starter/blob/master/src/main/java/ca/uhn/fhir/jpa/starter/JpaRestfulServer.java). Now comment out your authorization interceptor. 
+
+AuthorizationInterceptor does work with multitenant servers, but it is probably easier to get the tenancy part working first.
+
+* Open [hapi.properties](https://github.com/hapifhir/hapi-fhir-jpaserver-starter/blob/master/src/main/resources/hapi.properties) and look for the following line:
+
+```properties
+partitioning.multitenancy.enabled=false
+```
+
+Change the setting to `true` and start the server again by running `mvn jetty:run`. Now let's create some partitions, which will serve as our tenants.
+
+* POST the following payload to http://localhost:8080/hapi-fhir-jpaserver/fhir/DEFAULT/$partition-management-create-partition
+
+```json
+{
+  "resourceType": "Parameters",
+  "parameter": [ {
+    "name": "id",
+    "valueInteger": 1
+  }, {
+    "name": "name",
+    "valueCode": "TENANT-A"
+  } ]
+}
+```
+
+* POST the following payload to http://localhost:8080/hapi-fhir-jpaserver/fhir/DEFAULT/$partition-management-create-partition
+
+```json
+{
+  "resourceType": "Parameters",
+  "parameter": [ {
+    "name": "id",
+    "valueInteger": 2
+  }, {
+    "name": "name",
+    "valueCode": "TENANT-B"
+  } ]
+}
+```
+
+Now let's seed two patients, each into their own tenant.
+
+* **PUT** the following payload to the following URL: http://localhost:8080/hapi-fhir-jpaserver/fhir/TENANT-A/Patient/AA
+
+```json
+{
+	"resourceType": "Patient",
+	"id": "AA",
+	"identifier": [ {
+		"system": "http://springfieldhospital.edu/patient",
+		"value": "4634252"
+	} ],
+	"name": [ {
+		"family": "McClure",
+		"given": [ "Troy" ]
+	} ],
+	"gender": "male",
+	"birthDate": "1956-05-12"
+}
+```
+
+
 
