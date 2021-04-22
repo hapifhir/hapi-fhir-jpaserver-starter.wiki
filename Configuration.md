@@ -39,7 +39,7 @@
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; name | | |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; version | | |
 | &nbsp;&nbsp; supported_resource_types | | Array of strings that represents a list of resource types supported by the HAPI installation |
-| &nbsp;&nbsp; allowed_bundle_types | | Array of strings that represent each bundle type that can be stored on the FHIR server. By default, POST /fhir/Bundle is not allowed. Add each `Bundle.type` to this configurable list to allow POST/PUT'ing Bundles on the FHIR REST API. |
+| &nbsp;&nbsp; allowed_bundle_types | | Array of strings that represent each bundle type that can be stored on the FHIR server. By default, POST /fhir/Bundle is not allowed. Add each `Bundle.type` to this configurable list to allow POST/PUT'ing Bundles on the FHIR REST API.<br />[DaoConfig.setBundleTypesAllowedForStroage](https://hapifhir.io/hapi-fhir/apidocs/hapi-fhir-jpaserver-api/ca/uhn/fhir/jpa/api/config/DaoConfig.html#setBundleTypesAllowedForStorage(java.util.Set)) |
 | &nbsp;&nbsp; allow_cascading_deletes | true | |
 | &nbsp;&nbsp; allow_contains_searches | true | |
 | &nbsp;&nbsp; allow_external_references | true | |
