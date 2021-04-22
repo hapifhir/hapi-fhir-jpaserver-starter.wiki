@@ -79,10 +79,10 @@
 | &nbsp;&nbsp; reuse_cached_search_results_millis | 60000 | |
 | &nbsp;&nbsp; tester | | One or more objects representing a tester configuration. This influences what FHIR servers are available in the UI for the user to test against _using_ the UI. |
 | &nbsp;&nbsp;&nbsp;&nbsp; \<tester-id> | | The ID of the FHIR server. This can be any unique id within this config. |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; name | | |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; server_address | | |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; refuse_to_fetch_third_party_urls | | |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; fhir_version | | |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; name | | |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; server_address | | |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; refuse_to_fetch_third_party_urls | | |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; fhir_version | | |
 | &nbsp;&nbsp; validation | | |
 | &nbsp;&nbsp;&nbsp; requests_enabled | true | |
 | &nbsp;&nbsp;&nbsp; responses_enabled | true | |
