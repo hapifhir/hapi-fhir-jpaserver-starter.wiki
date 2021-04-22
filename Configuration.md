@@ -2,10 +2,10 @@
 | -------- | ------------- | ----------- |
 | spring | | |
 | &nbsp; datasource | | |
-| &nbsp;&nbsp; url | 'jdbc:h2:file:./target/database/h2' | |
+| &nbsp;&nbsp; url | | ex: jdbc:h2:file:./target/database/h2 |
 | &nbsp;&nbsp; username | sa | |
 | &nbsp;&nbsp; password | null | |
-| &nbsp;&nbsp; driverClassName | org.h2.Driver | |
+| &nbsp;&nbsp; driverClassName | | ex: org.h2.Driver |
 | &nbsp;&nbsp; max-active | 15 | |
 | &nbsp; jpa | | |
 | &nbsp;&nbsp; properties | | |
