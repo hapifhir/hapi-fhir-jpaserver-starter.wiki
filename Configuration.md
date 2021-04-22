@@ -32,7 +32,7 @@
 | &nbsp;&nbsp; fhir_version | R4 | |
 | &nbsp;&nbsp; use_apache_address_strategy | false | |
 | &nbsp;&nbsp; use_apache_address_strategy_https | false | |
-| &nbsp;&nbsp; server_address | | |
+| &nbsp;&nbsp; server_address | | This is the address of the REST FHIR API hosted by the server (typically at `/fhir`). When you make a request to `/fhir/Patient` (for example) HAPI will respond with urls that are based on this configuration property, i.e. `<hapi.fhir.server_address>/Patient/Patient1`. |
 | &nbsp;&nbsp; defer_indexing_for_codesystems_of_size | 101 | |
 | &nbsp;&nbsp; implementationguides | | One or more implementation guides that should be loaded onto the FHIR server upon launching |
 | &nbsp;&nbsp;&nbsp;&nbsp; \<ig-id> | | A unique ID for the implementation guide within the context of this config (can be anything). |
@@ -79,10 +79,10 @@
 | &nbsp;&nbsp; reuse_cached_search_results_millis | 60000 | |
 | &nbsp;&nbsp; tester | | One or more objects representing a tester configuration. This influences what FHIR servers are available in the UI for the user to test against _using_ the UI. |
 | &nbsp;&nbsp;&nbsp;&nbsp; \<tester-id> | | The ID of the FHIR server. This can be any unique id within this config. |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; name | | |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; server_address | | |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; name | | The name of the FHIR Server to display in the UI in the drop-down. |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; server_address | | The address of the FHIR server that should be used for testing when this FHIR server is selected in the UI. |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; refuse_to_fetch_third_party_urls | | |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; fhir_version | | |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; fhir_version | | The version that the FHIR server represents (i.e. r4) |
 | &nbsp;&nbsp; validation | | |
 | &nbsp;&nbsp;&nbsp; requests_enabled | true | |
 | &nbsp;&nbsp;&nbsp; responses_enabled | true | |
