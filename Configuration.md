@@ -20,7 +20,7 @@
 | &nbsp;&nbsp;&nbsp; hibernate.cache.use_minimal_puts | false | |
 | &nbsp;&nbsp;&nbsp; hibernate.search.enabled | true | |
 | &nbsp;&nbsp;&nbsp; hibernate.search.backend.type | lucene | |
-| &nbsp;&nbsp;&nbsp; hibernate.search.backend.analysis.configurer | ca.uhn.fhir.jpa.search.HapiLuceneAnalysisConfigurer | |
+| &nbsp;&nbsp;&nbsp; hibernate.search.backend.analysis.configurer | ca.uhn.fhir.jpa. search.HapiLuceneAnalysisConfigurer | |
 | &nbsp;&nbsp;&nbsp; hibernate.search.backend.directory.type | local-filesystem | |
 | &nbsp;&nbsp;&nbsp; hibernate.search.backend.directory.root | target/lucenefiles | |
 | &nbsp;&nbsp;&nbsp; hibernate.search.backend.lucene_version | lucene_current | |
