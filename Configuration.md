@@ -1,3 +1,15 @@
+Custom configurations during deployment can be setup by specifying environment variables, such as:
+
+`hapi.fhir.fhir_version=DSTU3`
+
+`hapi.fhir.subscription.email.from=some@email.com`
+
+`hapi.fhir.allowed_bundle_types=searchset,collection,message`
+
+Alternatively, customizations can be put in their own `application.yml` file, and you can tell HAPI (Spring Boot) to look for the customizations by specifying an environment variable:
+
+`SPRING_CONFIG_LOCATION=file:/some/directory/for/the/application.yml`
+
 | Property | Default | Description |
 | -------- | ------------- | ----------- |
 | spring | | |
