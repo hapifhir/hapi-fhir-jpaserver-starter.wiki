@@ -9,21 +9,21 @@
 | &nbsp;&nbsp; max-active | 15 | |
 | &nbsp; jpa | | |
 | &nbsp;&nbsp; properties | | |
-| &nbsp;&nbsp;&nbsp; hibernate.format_sql | false | |
-| &nbsp;&nbsp;&nbsp; hibernate.show_sql | false | |
-| &nbsp;&nbsp;&nbsp; hibernate.dialect | org.hibernate.dialect.h2dialect | |
-| &nbsp;&nbsp;&nbsp; hibernate.hbm2ddl.auto | update | |
-| &nbsp;&nbsp;&nbsp; hibernate.jdbc.batch_size | 20 | |
-| &nbsp;&nbsp;&nbsp; hibernate.cache.use_query_cache | false | |
-| &nbsp;&nbsp;&nbsp; hibernate.cache.use_second_level_cache | false | |
-| &nbsp;&nbsp;&nbsp; hibernate.cache.use_structured_entries | false | |
-| &nbsp;&nbsp;&nbsp; hibernate.cache.use_minimal_puts | false | |
-| &nbsp;&nbsp;&nbsp; hibernate.search.enabled | true | |
-| &nbsp;&nbsp;&nbsp; hibernate.search.backend.type | lucene | |
-| &nbsp;&nbsp;&nbsp; hibernate.search.backend.analysis.configurer | ca.uhn.fhir.jpa.search .HapiLuceneAnalysisConfigurer | |
-| &nbsp;&nbsp;&nbsp; hibernate.search.backend.directory.type | local-filesystem | |
-| &nbsp;&nbsp;&nbsp; hibernate.search.backend.directory.root | target/lucenefiles | |
-| &nbsp;&nbsp;&nbsp; hibernate.search.backend.lucene_version | lucene_current | |
+| &nbsp;&nbsp;&nbsp;&nbsp; hibernate.format_sql | false | |
+| &nbsp;&nbsp;&nbsp;&nbsp; hibernate.show_sql | false | |
+| &nbsp;&nbsp;&nbsp;&nbsp; hibernate.dialect | org.hibernate.dialect.h2dialect | |
+| &nbsp;&nbsp;&nbsp;&nbsp; hibernate.hbm2ddl.auto | update | |
+| &nbsp;&nbsp;&nbsp;&nbsp; hibernate.jdbc.batch_size | 20 | |
+| &nbsp;&nbsp;&nbsp;&nbsp; hibernate.cache.use_query_cache | false | |
+| &nbsp;&nbsp;&nbsp;&nbsp; hibernate.cache.use_second_level_cache | false | |
+| &nbsp;&nbsp;&nbsp;&nbsp; hibernate.cache.use_structured_entries | false | |
+| &nbsp;&nbsp;&nbsp;&nbsp; hibernate.cache.use_minimal_puts | false | |
+| &nbsp;&nbsp;&nbsp;&nbsp; hibernate.search.enabled | true | |
+| &nbsp;&nbsp;&nbsp;&nbsp; hibernate.search.backend.type | lucene | |
+| &nbsp;&nbsp;&nbsp;&nbsp; hibernate.search.backend.analysis.configurer | ca.uhn.fhir.jpa.search .HapiLuceneAnalysisConfigurer | |
+| &nbsp;&nbsp;&nbsp;&nbsp; hibernate.search.backend.directory.type | local-filesystem | |
+| &nbsp;&nbsp;&nbsp;&nbsp; hibernate.search.backend.directory.root | target/lucenefiles | |
+| &nbsp;&nbsp;&nbsp;&nbsp; hibernate.search.backend.lucene_version | lucene_current | |
 | &nbsp; batch | | |
 | &nbsp;&nbsp; job | | |
 | &nbsp;&nbsp;&nbsp; enabled | false | |
