@@ -2,16 +2,16 @@
 | -------- | ------------- | ----------- |
 | spring | | |
 | &nbsp; datasource | | |
-| &nbsp;&nbsp; url | | ex: jdbc:h2:file:./target/database/h2 |
+| &nbsp;&nbsp; url | | ex: `jdbc:h2:file:./target/database/h2` |
 | &nbsp;&nbsp; username | sa | |
 | &nbsp;&nbsp; password | null | |
-| &nbsp;&nbsp; driverClassName | | ex: org.h2.Driver |
+| &nbsp;&nbsp; driverClassName | | ex: `org.h2.Driver` |
 | &nbsp;&nbsp; max-active | 15 | |
 | &nbsp; jpa | | |
 | &nbsp;&nbsp; properties | | |
 | &nbsp;&nbsp;&nbsp;&nbsp; hibernate.format_sql | false | |
 | &nbsp;&nbsp;&nbsp;&nbsp; hibernate.show_sql | false | |
-| &nbsp;&nbsp;&nbsp;&nbsp; hibernate.dialect | org.hibernate<br/>.dialect.h2dialect | |
+| &nbsp;&nbsp;&nbsp;&nbsp; hibernate.dialect | | ex: `org.hibernate.dialect.h2dialect` |
 | &nbsp;&nbsp;&nbsp;&nbsp; hibernate.hbm2ddl.auto | update | |
 | &nbsp;&nbsp;&nbsp;&nbsp; hibernate.jdbc.batch_size | 20 | |
 | &nbsp;&nbsp;&nbsp;&nbsp; hibernate.cache.use_query_cache | false | |
