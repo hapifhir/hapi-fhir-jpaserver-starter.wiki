@@ -1,4 +1,4 @@
-| Property | Default Value | Description |
+| Property | Default | Description |
 | -------- | ------------- | ----------- |
 | spring | | |
 | &nbsp; datasource | | |
