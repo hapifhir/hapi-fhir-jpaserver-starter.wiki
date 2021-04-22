@@ -63,11 +63,11 @@
 | &nbsp;&nbsp; graphql_enabled | true | |
 | &nbsp;&nbsp; narrative_enabled | true | |
 | &nbsp;&nbsp; partitioning | | The presence of this property object in the config enabled partitioning/multi-tenancy. |
-| &nbsp;&nbsp;&nbsp; allow_references_across_partitions | false | |
-| &nbsp;&nbsp;&nbsp; partitioning_include_in_search_hashes | false | |
+| &nbsp;&nbsp;&nbsp; allow_references_across_partitions | false | [PartitionSettings.setAllowReferencesAcrossPartitions](https://hapifhir.io/hapi-fhir/apidocs/hapi-fhir-jpaserver-model/ca/uhn/fhir/jpa/model/config/PartitionSettings.html#setAllowReferencesAcrossPartitions(ca.uhn.fhir.jpa.model.config.PartitionSettings.CrossPartitionReferenceMode)) |
+| &nbsp;&nbsp;&nbsp; partitioning_include_in_search_hashes | false | [PartitionSettings.setIncludePartitionInSearchHashes](https://hapifhir.io/hapi-fhir/apidocs/hapi-fhir-jpaserver-model/ca/uhn/fhir/jpa/model/config/PartitionSettings.html#setIncludePartitionInSearchHashes(boolean)) |
 | &nbsp;&nbsp; cors | | |
 | &nbsp;&nbsp;&nbsp; allow_Credentials | true | |
-| &nbsp;&nbsp;&nbsp; allowed_origin | * | Array of strings that can represent multiple origins allowed by cors |
+| &nbsp;&nbsp;&nbsp; allowed_origin | * | Array of strings that can represent multiple origins allowed by CORS. This affects how the FHIR REST API responds with the `Allowed-Origin` header. |
 | &nbsp;&nbsp; logger | | |
 | &nbsp;&nbsp;&nbsp;&nbsp; error_format | 'ERROR - ${requestVerb} ${requestUrl}' | |
 | &nbsp;&nbsp;&nbsp;&nbsp; format | | The format of the log messages |
@@ -89,18 +89,18 @@
 | &nbsp;&nbsp; binary_storage_enabled | true | |
 | &nbsp;&nbsp; bulk_export_enabled | true | |
 | &nbsp;&nbsp; subscription | | |
-| &nbsp;&nbsp;&nbsp; resthook_enabled | false | |
-| &nbsp;&nbsp;&nbsp; websocket_enabled | false | |
-| &nbsp;&nbsp;&nbsp; email | | |
-| &nbsp;&nbsp;&nbsp;&nbsp; from | some@test.com | |
-| &nbsp;&nbsp;&nbsp;&nbsp; host | google.com | |
-| &nbsp;&nbsp;&nbsp;&nbsp; port | | |
-| &nbsp;&nbsp;&nbsp;&nbsp; username | | |
-| &nbsp;&nbsp;&nbsp;&nbsp; password | | |
-| &nbsp;&nbsp;&nbsp;&nbsp; auth | | |
-| &nbsp;&nbsp;&nbsp;&nbsp; startTlsEnable | | |
-| &nbsp;&nbsp;&nbsp;&nbsp; startTlsRequired | | |
-| &nbsp;&nbsp;&nbsp;&nbsp; quitWait | | |
+| &nbsp;&nbsp;&nbsp;&nbsp; resthook_enabled | false | |
+| &nbsp;&nbsp;&nbsp;&nbsp; websocket_enabled | false | |
+| &nbsp;&nbsp;&nbsp;&nbsp; email | | |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; from | | The from address to use when sending subscription emails |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; host | | The host name or IP of the email server to send the email with |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; port | | The port of the email server (i.e. 25) |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; username | | The username to authenticate with on the email server |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; password | | The password to authenticate with on the email server |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; auth | | Boolean (true or false). Indicates if authenticate is required by the email server. |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; startTlsEnable | | Boolean (true or false). Indicates if connections to the email server initialize with `STARTTLS` |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; startTlsRequired | | Boolean (true or false). Indicates that the email server requires `STARTTLS`. |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; quitWait | | |
 | &nbsp;&nbsp; lastn_enabled | true | |
 | &nbsp;&nbsp; normalized_quantity_search_level | 2 | |
 | elasticsearch | | |
