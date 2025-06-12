@@ -76,7 +76,7 @@ Each release consists of two steps; running the release pipeline, and creating a
 
 After these steps, GitHub Actions should begin the release pipeline, which should be observable [here](https://github.com/hapifhir/hapi-fhir-jpaserver-starter/actions/workflows/build-images.yaml). When complete, this should produce two images, `vW.X.Y-Z` (or `latest`) and `vW.X.Y-Z-tomcat` (or `latest-tomcat`), visible [here](https://hub.docker.com/r/hapiproject/hapi/tags).
 
-## Creating a GitHub release.
+### Creating a GitHub release.
 
 1. Go to the releases section of the GitHub repository (https://github.com/hapifhir/hapi-fhir-jpaserver-starter/releases).
 2. Click on `Draft a new release`
