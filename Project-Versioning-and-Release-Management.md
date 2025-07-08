@@ -64,6 +64,8 @@ Once a release is made for HAPI-FHIR (7.6.0, in our example), the following shou
 
 ## Release process
 
+Increase the revision number if needed. The revision number is set in the `pom.xml` file property `hapi.fhir.jpa.server.starter.revision`. 
+
 Each release consists of two steps; running the release pipeline, and creating a GitHub release.
 
 ### Running the release pipeline.
