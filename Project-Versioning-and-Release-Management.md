@@ -10,7 +10,7 @@ Each version of HAPI-FHIR-JPAStarter-Project is based on the HAPI release versio
 
 `8.0.0-1`
 
-The revision number starts at 1 whenever the HAPI version is updated. The revision number will increment whenever a new HAPI-FHIR-JPAStarter-Project release is needed using the same HAPI version. 
+The revision number starts at 1 whenever the HAPI version is updated. The revision number should be incremented whenever a new HAPI-FHIR-JPAStarter-Project release is needed using the same HAPI version. The revision number is set in the `pom.xml` file property `hapi.fhir.jpa.server.starter.revision`.
 
 Thus a sequence of releases based starting with HAPI 8.0.0 would look as follows:
 
@@ -64,7 +64,7 @@ Once a release is made for HAPI-FHIR (7.6.0, in our example), the following shou
 
 ## Release process
 
-Increase the revision number if needed. The revision number is set in the `pom.xml` file property `hapi.fhir.jpa.server.starter.revision`. 
+Increase the revision number if needed (see the [Versioning](#versioning)). The revision number is set in the `pom.xml` file property `hapi.fhir.jpa.server.starter.revision`. 
 
 Each release consists of two steps; running the release pipeline, and creating a GitHub release.
 
